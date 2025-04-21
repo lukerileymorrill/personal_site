@@ -1,0 +1,112 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Home Page Documentation
+
+## Purpose
+The home page serves as the primary entry point to the personal website, designed to provide visitors with an immediate understanding of the site's purpose and content while showcasing key information and projects.
+
+## Implementation Details
+
+### Design Philosophy
+The home page follows a modern, clean design approach with:
+- Clear visual hierarchy
+- Ample white space
+- Consistent typography
+- Engaging but not overwhelming visuals
+
+### Key Components
+
+#### 1. Header
+- **Purpose**: Primary navigation and brand identity
+- **Implementation**:
+  - Fixed position for easy access
+  - Collapsible menu for mobile
+  - Smooth transitions for menu interactions
+
+#### 2. Hero Section
+- **Purpose**: Immediate impact and personal introduction
+- **Implementation**:
+  - Full-width design
+  - Animated text elements
+  - Prominent call-to-action buttons
+  - Optional parallax or gradient background
+
+#### 3. About Section
+- **Purpose**: Quick personal overview
+- **Implementation**:
+  - Two-column layout (desktop)
+  - Stacked layout (mobile)
+  - Skill tags or progress bars
+  - Optional image with hover effects
+
+#### 4. Projects Section
+- **Purpose**: Showcase key work
+- **Implementation**:
+  - Responsive grid layout
+  - Hover effects on project cards
+  - Filtering capabilities
+  - Lazy loading for performance
+
+#### 5. Footer
+- **Purpose**: Additional navigation and contact
+- **Implementation**:
+  - Multi-column layout
+  - Social media icons with hover effects
+  - Contact form integration
+  - Copyright information
+
+## Related Files
+- Specification: [../specs/home_page_spec.mdc](mdc:../specs/home_page_spec.mdc)
+- Project Goals: [../rules/project_goals.mdc](mdc:../rules/project_goals.mdc)
+
+## Technical Considerations
+
+### Performance Optimization
+1. Image Optimization
+   - WebP format with fallbacks
+   - Responsive image sizes
+   - Lazy loading implementation
+
+2. Code Optimization
+   - Minimal JavaScript
+   - CSS optimization
+   - Asset compression
+
+3. Caching Strategy
+   - Browser caching
+   - CDN implementation
+   - Service worker for offline access
+
+### Accessibility Features
+1. Semantic HTML
+   - Proper heading hierarchy
+   - ARIA labels
+   - Alt text for images
+
+2. Keyboard Navigation
+   - Focus management
+   - Skip links
+   - Visible focus indicators
+
+3. Screen Reader Support
+   - Descriptive link text
+   - Proper landmark regions
+   - ARIA live regions for dynamic content
+
+## Maintenance Guidelines
+1. Regular Updates
+   - Content review schedule
+   - Performance monitoring
+   - Accessibility audits
+
+2. Content Management
+   - Easy update process
+   - Version control
+   - Backup procedures
+
+## Related Specifications
+- [../specs/accessibility_spec.mdc](mdc:../specs/accessibility_spec.mdc)
+- [../specs/performance_spec.mdc](mdc:../specs/performance_spec.mdc) 

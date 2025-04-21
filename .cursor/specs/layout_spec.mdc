@@ -1,0 +1,90 @@
+# Layout Specification
+
+## Current Structure
+```
+app/views/layouts/
+└── application.html.erb
+app/views/shared/
+├── _header.html.erb
+└── _footer.html.erb
+app/views/home/
+├── index.html.erb
+└── about.html.erb
+```
+
+## Layout Components
+
+### Header
+- Fixed position
+- Full width
+- White background with border
+- Dropdown navigation
+- Mobile responsive
+
+### Main Content
+- Proper spacing from fixed header
+- Full height minimum
+- White background
+- Responsive padding
+- Content-specific layouts
+
+### Footer
+- Social media links
+- Copyright information
+- Contact email
+- Responsive layout
+
+## Page Templates
+
+### Home Page
+- Hero section with gradient
+- Profile image
+- Introduction text
+- Call-to-action buttons
+- Skills overview
+
+### About Page
+- Full-viewport height sections
+- Alternating background colors
+- Large, overlaid text content
+- Three main sections:
+  1. Intro section (Light theme)
+  2. Recent experience (Dark theme)
+  3. Career summary (Light theme)
+- Smooth scroll behavior
+- Scroll-based animations
+
+### Projects Page
+- Project grid/list
+- Filtering options
+- Project cards
+- Detail views
+
+### Contact Page
+- Contact form
+- Social links
+- Location info
+- Response time expectation
+
+## Technical Implementation
+
+### Tailwind Configuration
+- Custom color scheme
+  - Primary: Indigo
+  - Secondary: Emerald
+  - Neutral: Gray
+- Responsive breakpoints
+- Typography scale
+- Spacing system
+
+### JavaScript Integration
+- Stimulus controllers
+- Scroll-based animations
+- Intersection Observer usage
+- Smooth transitions
+
+### Current Status
+- Base layout implemented
+- Header and footer in place
+- Home page started
+- About page in development 

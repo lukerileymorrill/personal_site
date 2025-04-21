@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <title><%= content_for(:title) || "Luke Morrill" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Full-stack developer specializing in Ruby on Rails and modern web technologies">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Icons %>
+    <%= favicon_link_tag "icons/icon.svg", type: "image/svg+xml" %>
+
+    <%# Preload critical images %>
+    <link rel="preload" href="<%= asset_path('profile/avatar.png') %>" as="image">
+
+    <%# Stylesheets and JavaScript %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_include_tag "application", "data-turbo-track": "reload", defer: true %>
+  </head>
+
+  <body class="h-full bg-gradient-to-b from-blue-50 to-white">
+    <%= render "shared/header" %>
+    
+    <main class="min-h-full">
+      <%= yield %>
+    </main>
+
+    <%= render "shared/footer" %>
+  </body>
+</html>

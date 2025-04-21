@@ -1,0 +1,40 @@
+# Personal Site Project Goals
+
+## Project Overview
+This project is a personal website built with Rails 8 and Tailwind CSS, serving as a testbed for Cursor's rules feature. The site will showcase personal information, projects, and other relevant content while demonstrating best practices in Rails development.
+
+## Technical Stack
+- Ruby on Rails 8
+- Tailwind CSS for styling
+- Modern JavaScript/TypeScript as needed
+- PostgreSQL database
+
+## Project Structure
+The project will maintain the following key directories:
+- `.cursor/docs/` - Project documentation and guides
+- `.cursor/specs/` - Feature specifications and tests
+- `app/` - Main application code
+- `config/` - Configuration files
+- `lib/` - Shared libraries and utilities
+
+## Development Guidelines
+1. Follow Rails best practices and conventions
+2. Implement responsive design using Tailwind CSS
+3. Write comprehensive tests for all features
+4. Maintain clear documentation
+5. Use Cursor's rules feature to enforce project standards
+
+## Key Features (To Be Implemented)
+- Personal information and bio
+- Project showcase
+- Blog/Articles section
+- Contact information
+- Responsive design
+- SEO optimization
+
+## Quality Standards
+- Clean, maintainable code
+- Comprehensive test coverage
+- Performance optimization
+- Accessibility compliance
+- Mobile-first approach 

@@ -1,0 +1,117 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+ # Scroll Animations Documentation
+
+## Overview
+Implementation guide for scroll-based animations used in the About page and other scrollable sections.
+
+## Required Libraries
+```javascript
+// Intersection Observer for scroll detection
+// No external libraries needed - using native browser APIs
+```
+
+## Implementation
+
+### 1. Scroll Animation Controller
+```javascript
+// app/javascript/controllers/scroll_animation_controller.js
+import { Controller } from "@hotwired/stimulus"
+
+export default class extends Controller {
+  static targets = ["section", "text"]
+  
+  connect() {
+    this.setupIntersectionObserver()
+  }
+
+  setupIntersectionObserver() {
+    const options = {
+      root: null,
+      threshold: 0.1,
+      rootMargin: "0px"
+    }
+
+    this.observer = new IntersectionObserver(this.handleIntersection.bind(this), options)
+    this.sectionTargets.forEach(section => this.observer.observe(section))
+  }
+
+  handleIntersection(entries) {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('animate-in')
+      }
+    })
+  }
+}
+```
+
+### 2. CSS Animations
+```css
+/* app/assets/stylesheets/animations.css */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.section-transition {
+  transition: background-color 0.5s ease;
+}
+```
+
+## Usage Example
+```erb
+<div data-controller="scroll-animation">
+  <section data-scroll-animation-target="section" class="min-h-screen section-transition">
+    <h2 data-scroll-animation-target="text" class="opacity-0">
+      Section Title
+    </h2>
+    <!-- Additional content -->
+  </section>
+</div>
+```
+
+## Best Practices
+
+### Performance
+- Use `will-change` sparingly
+- Optimize for mobile devices
+- Debounce scroll events
+- Use transform/opacity for animations
+
+### Accessibility
+- Respect reduced motion preferences
+- Maintain readability during animations
+- Provide static alternatives
+- Keep animations subtle
+
+### Browser Support
+- Check Intersection Observer support
+- Provide fallbacks if needed
+- Test across major browsers
+- Consider mobile performance
+
+## Testing
+- Verify smooth scrolling behavior
+- Check animation triggers
+- Test on various devices
+- Monitor performance metrics
+
+## Current Implementation Status
+- Base animation controller: Pending
+- CSS animations: Defined
+- Intersection Observer: To be implemented
+- Performance optimization: To be tested

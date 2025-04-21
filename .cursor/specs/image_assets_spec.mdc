@@ -1,0 +1,58 @@
+# Image Assets Specification
+
+## Directory Structure
+```
+app/assets/images/
+├── icons/
+│   ├── icon.svg
+│   └── icon.png
+├── profile/
+│   └── avatar.png
+└── projects/
+    └── [project screenshots]
+```
+
+## Image Requirements
+
+### Profile Images
+- Format: PNG/JPEG
+- Size: 256x256px minimum
+- Type: Square aspect ratio
+- Usage: Profile avatar, about page
+
+### Project Screenshots
+- Format: JPEG/PNG
+- Size: 1200x675px (16:9 ratio)
+- Quality: 80-90% JPEG compression
+- Max file size: 200KB
+
+### Icons
+- SVG: Vector-based site icon
+- PNG: 512x512px fallback
+- Favicon: 32x32px, 16x16px variants
+
+## Implementation Details
+
+### Image Loading
+- Preload critical images
+- Lazy load project images
+- Use appropriate srcset for responsive images
+- Implement blur/placeholder loading
+
+### Optimization
+- Compress all images
+- Use WebP with fallbacks
+- Implement responsive sizes
+- Cache properly with headers
+
+### Asset Pipeline
+- Images processed through propshaft
+- Proper cache busting
+- CDN-ready URLs
+- Development vs production handling
+
+## Current Status
+- Icon SVG implemented
+- Profile image placeholder needed
+- Project images: Not yet implemented
+- Image optimization: Pending setup 

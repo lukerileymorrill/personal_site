@@ -1,0 +1,88 @@
+# About Page Specification
+
+## Layout Structure
+```
+app/views/home/about.html.erb
+└── Fullpage scrollable sections
+    ├── Intro Section
+    ├── Recent Experience
+    └── Career Summary
+```
+
+## Visual Design
+
+### Section Layout
+- Full-viewport height sections
+- Alternating background colors
+- Large, overlaid text
+- Smooth scroll transitions
+- Responsive padding and spacing
+
+### Color Scheme
+- Section 1 (Intro): bg-indigo-50 with indigo-900 text
+- Section 2 (Experience): bg-gray-900 with white text
+- Section 3 (Summary): bg-emerald-50 with emerald-900 text
+
+## Content Sections
+
+### 1. Intro Section
+- Full-height hero layout
+- Large, bold headline
+- Brief personal statement
+- Background color: Light theme
+- Optional background patterns/shapes
+- Scroll indicator at bottom
+
+### 2. Recent Experience Section
+- Dark theme background
+- Job title as large heading
+- Company name and duration
+- Key achievements and responsibilities
+- Technologies used
+- Visual elements/icons
+
+### 3. Career Summary Section
+- Light theme background
+- Overview of career progression
+- Key skills and expertise
+- Notable achievements
+- Future goals/interests
+
+## Technical Implementation
+
+### Scroll Behavior
+- Smooth scroll between sections
+- Optional scroll snapping
+- Mobile-friendly touch handling
+- Scroll-based animations
+
+### Typography
+- Large, bold headlines (text-4xl to text-6xl)
+- Readable body text (text-lg to text-xl)
+- High contrast ratios
+- Responsive font sizing
+
+### Animations
+- Fade-in on scroll
+- Subtle parallax effects
+- Text reveal animations
+- Background color transitions
+
+### Responsive Design
+- Maintains readability on all devices
+- Adjusts section heights for mobile
+- Preserves visual hierarchy
+- Touch-friendly interactions
+
+## Current Status
+- Page structure: Not implemented
+- Content: Needs population
+- Animations: To be developed
+- Responsive design: To be implemented
+
+## Testing Requirements
+- Smooth scroll on all devices
+- Text readability/contrast
+- Animation performance
+- Mobile responsiveness
+- Cross-browser compatibility 

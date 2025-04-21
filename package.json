@@ -1,0 +1,20 @@
+{
+  "name": "app",
+  "private": true,
+  "devDependencies": {
+    "autoprefixer": "latest",
+    "esbuild": "^0.25.2",
+    "postcss": "latest",
+    "tailwindcss": "latest"
+  },
+  "scripts": {
+    "build": "esbuild app/javascript/*.* --bundle --sourcemap --format=esm --outdir=app/assets/builds --public-path=/assets",
+    "build:css": "tailwindcss -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+  },
+  "dependencies": {
+    "@hotwired/stimulus": "^3.2.2",
+    "@hotwired/turbo-rails": "^8.0.13",
+    "@rails/actiontext": "^8.0.200",
+    "trix": "^2.1.13"
+  }
+}

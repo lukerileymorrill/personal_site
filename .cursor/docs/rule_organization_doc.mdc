@@ -1,0 +1,52 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Rule Organization Documentation
+
+## Purpose
+This documentation explains how rules, documentation, and specifications are organized and maintained in the project. It serves as a guide for maintaining consistency across all project documentation and specifications.
+
+## Implementation Details
+The rule organization system is implemented through a structured directory hierarchy within the `.cursor` directory:
+
+### Directory Structure
+- Rules: `.cursor/rules/`
+- Documentation: `.cursor/docs/`
+- Specifications: `.cursor/specs/`
+
+### File Naming Convention
+- Rules: `descriptive_name.mdc`
+- Documentation: `descriptive_name_doc.mdc`
+- Specifications: `feature_name_spec.mdc`
+
+## Related Files
+- Rule: [../rules/rule_organization.mdc](mdc:../rules/rule_organization.mdc)
+- Project Goals Rule: [../rules/project_goals.mdc](mdc:../rules/project_goals.mdc)
+- Project Goals Documentation: [project_goals_doc.mdc](mdc:project_goals_doc.mdc)
+
+## Usage Examples
+1. Creating a new rule:
+   ```bash
+   .cursor/rules/feature_rule.mdc
+   .cursor/docs/feature_rule_doc.mdc
+   .cursor/specs/feature_spec.mdc
+   ```
+
+2. Updating existing documentation:
+   - Update the rule file
+   - Update corresponding documentation
+   - Update related specifications
+   - Update cross-references in all affected files
+
+## Maintenance Guidelines
+When making changes to the project structure or requirements:
+1. Update the relevant rule file
+2. Update this documentation if needed
+3. Update any affected specifications
+4. Verify all cross-references are current
+
+## Related Specifications
+- [../specs/documentation_spec.mdc](mdc:../specs/documentation_spec.mdc)
+- [../specs/specification_spec.mdc](mdc:../specs/specification_spec.mdc) 

@@ -1,0 +1,189 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Blog Development Guide
+
+## Setup
+
+### Prerequisites
+1. Rails 8.0.2
+2. PostgreSQL database
+3. Action Text for rich text content
+4. Tailwind CSS for styling
+5. Stimulus.js for interactive features
+
+### Database Setup
+```bash
+rails generate migration CreatePosts title:string excerpt:text slug:string published_at:datetime featured:boolean
+rails generate migration CreateCategories name:string slug:string
+rails generate migration CreatePostCategories post:references category:references
+```
+
+### Action Text Setup
+```bash
+rails action_text:install
+rails active_storage:install
+```
+
+## Implementation Steps
+
+### 1. Model Setup
+1. Create Post model with validations
+2. Set up rich text association
+3. Add category associations
+4. Implement slug generation
+5. Add scopes for published/featured posts
+
+### 2. Controller Setup
+1. Create PostsController
+2. Implement index action with featured post
+3. Implement show action with slug-based routing
+4. Add admin actions for post management
+
+### 3. View Templates
+1. Create blog layout
+2. Implement post listing view
+3. Create post detail view
+4. Add admin interface views
+
+### 4. Styling
+1. Create blog-specific styles
+2. Implement card layouts
+3. Style code blocks
+4. Add responsive design
+5. Implement animations
+
+### 5. Features
+1. Add search functionality
+2. Implement category filtering
+3. Add reading progress bar
+4. Set up share buttons
+5. Add related posts
+
+## Code Organization
+
+### Directory Structure
+```
+app/
+  ├── models/
+  │   ├── post.rb
+  │   ├── category.rb
+  │   └── post_category.rb
+  ├── controllers/
+  │   └── posts_controller.rb
+  ├── views/
+  │   ├── posts/
+  │   │   ├── index.html.erb
+  │   │   ├── show.html.erb
+  │   │   └── _post_card.html.erb
+  │   └── shared/
+  │       └── _blog_header.html.erb
+  └── javascript/
+      └── controllers/
+          ├── reading_progress_controller.js
+          └── post_search_controller.js
+```
+
+### Asset Organization
+```
+app/assets/
+  ├── images/
+  │   └── blog/
+  ├── stylesheets/
+  │   └── blog/
+  └── javascript/
+      └── blog/
+```
+
+## Best Practices
+
+### Code Style
+- Follow Rails conventions
+- Use semantic HTML
+- Write clean, maintainable CSS
+- Comment complex logic
+- Use partials for reusable components
+
+### Performance
+- Optimize database queries
+- Implement caching
+- Lazy load images
+- Minimize JavaScript
+- Use proper indexing
+
+### Security
+- Sanitize user input
+- Implement proper authorization
+- Secure file uploads
+- Prevent SQL injection
+- Use CSRF protection
+
+### Accessibility
+- Use semantic HTML
+- Include ARIA labels
+- Ensure keyboard navigation
+- Test with screen readers
+- Maintain color contrast
+
+## Testing
+
+### Setup
+```ruby
+# test/models/post_test.rb
+class PostTest < ActiveSupport::TestCase
+  test "validates presence of title" do
+    post = Post.new
+    assert_not post.valid?
+    assert_includes post.errors[:title], "can't be blank"
+  end
+end
+
+# test/controllers/posts_controller_test.rb
+class PostsControllerTest < ActionDispatch::IntegrationTest
+  test "should get index" do
+    get posts_url
+    assert_response :success
+  end
+end
+```
+
+### Testing Strategy
+1. Model validations
+2. Controller actions
+3. View rendering
+4. JavaScript functionality
+5. Accessibility compliance
+6. Performance metrics
+
+## Deployment
+
+### Prerequisites
+1. Set up production database
+2. Configure Action Text storage
+3. Set up environment variables
+4. Configure asset compilation
+
+### Steps
+1. Run database migrations
+2. Precompile assets
+3. Set up background jobs
+4. Configure caching
+5. Set up monitoring
+
+## Maintenance
+
+### Regular Tasks
+1. Backup database
+2. Update dependencies
+3. Monitor performance
+4. Check accessibility
+5. Review security
+
+### Monitoring
+1. Error tracking
+2. Performance metrics
+3. User analytics
+4. Security alerts
+5. SEO rankings 

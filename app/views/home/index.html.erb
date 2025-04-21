@@ -1,0 +1,68 @@
+<div class="min-h-screen font-['Open_Sans']" data-controller="scroll-animation">
+  <!-- Hero Section -->
+  <section class="min-h-screen flex items-center justify-center px-4 py-16 bg-gradient-to-b from-blue-50 to-white" data-controller="scroll-animation" data-scroll-animation-target="section">
+    <div class="max-w-4xl mx-auto">
+      <div class="w-32 h-32 mx-auto mb-8 rounded-full overflow-hidden ring-4 ring-blue-100" data-scroll-animation-target="text">
+        <%= image_tag "profile/avatar.png", alt: "Luke", class: "w-full h-full object-cover" %>
+      </div>
+      <div class="text-center mb-12" data-scroll-animation-target="text">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">
+          <span class="text-gradient">Luke Morrill</span>
+        </h1>
+        <p class="text-xl text-indigo-600 max-w-2xl mx-auto">
+          I build beautiful, functional web applications with a focus on user experience and clean code.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row justify-center gap-4 mb-16" data-scroll-animation-target="text">
+        <%= link_to "Learn more about me", about_path, class: "btn-primary" %>
+        <%= link_to "View my projects", projects_path, class: "btn-secondary" %>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8" data-scroll-animation-target="text">
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-blue-100">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">Web Development</h3>
+          <p class="text-indigo-600">Creating responsive and accessible web applications with modern frameworks and best practices.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-blue-100">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">Backend Systems</h3>
+          <p class="text-indigo-600">Building robust server-side applications with scalable architectures and efficient data handling.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-sm border border-blue-100">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">User Experience</h3>
+          <p class="text-indigo-600">Designing intuitive interfaces that prioritize user needs and deliver seamless interactions.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Overview Section -->
+  <section class="py-16 px-4 bg-gradient-to-b from-white to-blue-50" data-controller="scroll-animation" data-scroll-animation-target="section">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-12 text-indigo-900" data-scroll-animation-target="text">What I Do</h2>
+      
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="p-6 bg-white rounded-lg shadow-sm border border-blue-100 hover:border-blue-200 transition-colors duration-200" data-scroll-animation-target="text">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">Web Development</h3>
+          <p class="text-indigo-600">
+            Creating responsive, modern web applications using the latest technologies and best practices.
+          </p>
+        </div>
+        
+        <div class="p-6 bg-white rounded-lg shadow-sm border border-blue-100 hover:border-blue-200 transition-colors duration-200" data-scroll-animation-target="text">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">Backend Systems</h3>
+          <p class="text-indigo-600">
+            Designing and implementing robust, scalable backend solutions that power web applications.
+          </p>
+        </div>
+        
+        <div class="p-6 bg-white rounded-lg shadow-sm border border-blue-100 hover:border-blue-200 transition-colors duration-200" data-scroll-animation-target="text">
+          <h3 class="text-xl font-semibold mb-4 text-indigo-900">User Experience</h3>
+          <p class="text-indigo-600">
+            Focusing on intuitive interfaces and smooth interactions to enhance user satisfaction.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div> 

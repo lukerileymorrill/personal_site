@@ -1,0 +1,59 @@
+<div class="min-h-screen bg-gradient-to-b from-blue-50 to-white">
+  <div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold text-gray-900 mb-8">Blog</h1>
+    
+    <% if @featured_post %>
+      <div class="mb-12">
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <% if @featured_post.content&.body&.attachments&.any? %>
+            <%= image_tag @featured_post.content.body.attachments.first, class: "w-full h-64 object-cover" %>
+          <% end %>
+          <div class="p-6">
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <span><%= @featured_post.published_at.strftime("%B %d, %Y") %></span>
+              <span class="mx-2">•</span>
+              <span><%= @featured_post.reading_time %> min read</span>
+            </div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">
+              <%= link_to @featured_post.title, post_path(@featured_post.slug), class: "hover:text-blue-600" %>
+            </h2>
+            <p class="text-gray-600 mb-4"><%= @featured_post.excerpt %></p>
+            <div class="flex items-center">
+              <% @featured_post.categories.each do |category| %>
+                <%= link_to category.name, category_path(category.slug), 
+                    class: "text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 hover:bg-blue-200" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      </div>
+    <% end %>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <% @posts.each do |post| %>
+        <div class="bg-white rounded-lg shadow-lg overflow-hidden">
+          <% if post.content&.body&.attachments&.any? %>
+            <%= image_tag post.content.body.attachments.first, class: "w-full h-48 object-cover" %>
+          <% end %>
+          <div class="p-6">
+            <div class="flex items-center text-sm text-gray-500 mb-2">
+              <span><%= post.published_at.strftime("%B %d, %Y") %></span>
+              <span class="mx-2">•</span>
+              <span><%= post.reading_time %> min read</span>
+            </div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">
+              <%= link_to post.title, post_path(post.slug), class: "hover:text-blue-600" %>
+            </h3>
+            <p class="text-gray-600 mb-4"><%= post.excerpt %></p>
+            <div class="flex items-center">
+              <% post.categories.each do |category| %>
+                <%= link_to category.name, category_path(category.slug), 
+                    class: "text-sm bg-blue-100 text-blue-800 px-3 py-1 rounded-full mr-2 hover:bg-blue-200" %>
+              <% end %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div> 

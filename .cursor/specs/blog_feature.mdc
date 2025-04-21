@@ -1,0 +1,152 @@
+---
+description: 
+globs: 
+alwaysApply: true
+---
+ # Blog Feature Specification
+
+## Overview
+The blog feature will provide a platform for sharing technical articles, tutorials, and insights. It will be implemented as a separate section of the site with its own dedicated pages and functionality.
+
+## Technical Requirements
+
+### Models
+```ruby
+# app/models/post.rb
+class Post < ApplicationRecord
+  has_rich_text :content
+  validates :title, :excerpt, :slug, presence: true
+  validates :slug, uniqueness: true
+  before_validation :generate_slug, if: :title_changed?
+  
+  scope :published, -> { where.not(published_at: nil).where('published_at <= ?', Time.current) }
+  scope :featured, -> { published.where(featured: true) }
+  
+  def reading_time
+    words_per_minute = 200
+    words = content.to_plain_text.split.size
+    (words / words_per_minute).ceil
+  end
+  
+  private
+  
+  def generate_slug
+    self.slug = title.parameterize
+  end
+end
+```
+
+### Controllers
+```ruby
+# app/controllers/posts_controller.rb
+class PostsController < ApplicationController
+  def index
+    @featured_post = Post.featured.first
+    @posts = Post.published.order(published_at: :desc)
+  end
+  
+  def show
+    @post = Post.find_by!(slug: params[:slug])
+  end
+end
+```
+
+### Routes
+```ruby
+# config/routes.rb
+resources :posts, only: [:index, :show], param: :slug
+```
+
+## Features
+
+### Blog Landing Page
+- Featured post at the top with larger card
+- Grid layout of recent posts
+- Each post card includes:
+  - Title
+  - Excerpt
+  - Reading time
+  - Publication date
+  - Category/tags
+  - Featured image (optional)
+- Pagination for older posts
+- Category filtering
+- Search functionality
+
+### Individual Post Page
+- Full post content with rich text formatting
+- Code syntax highlighting
+- Reading progress bar
+- Share buttons
+- Related posts section
+- Estimated reading time
+- Publication date
+- Author information
+- Category/tags
+- Comments section (optional)
+
+### Admin Interface
+- Post creation/editing
+- Rich text editor
+- Image upload
+- Draft/publish functionality
+- Category management
+- SEO meta tags
+
+## Design Guidelines
+
+### Layout
+- Consistent with site's blue gradient theme
+- Card-based design matching existing components
+- Responsive grid layout
+- Mobile-optimized reading experience
+
+### Typography
+- Open Sans font family
+- Hierarchical text sizes
+- Comfortable line height for reading
+- Code blocks with monospace font
+
+### Colors
+- Primary: Blue gradient theme
+- Secondary: White backgrounds for content
+- Accent: Indigo for interactive elements
+- Code blocks: Dark theme with syntax highlighting
+
+### Animations
+- Scroll animations for post cards
+- Smooth transitions between pages
+- Reading progress bar animation
+- Hover effects on interactive elements
+
+## Accessibility Requirements
+- Semantic HTML structure
+- ARIA labels for interactive elements
+- Keyboard navigation support
+- Screen reader compatibility
+- Color contrast compliance
+- Reduced motion options
+
+## Performance Considerations
+- Lazy loading for images
+- Optimized asset delivery
+- Caching strategy
+- Code splitting for JavaScript
+- SEO optimization
+
+## Testing Requirements
+- Unit tests for models
+- Integration tests for controllers
+- Feature tests for user interactions
+- Accessibility testing
+- Performance testing
+- Cross-browser compatibility
+
+## Implementation Phases
+1. Basic blog structure and models
+2. Post listing and detail pages
+3. Rich text editing and content management
+4. Additional features (search, categories, etc.)
+5. Admin interface
+6. Performance optimization
+7. Testing and refinement

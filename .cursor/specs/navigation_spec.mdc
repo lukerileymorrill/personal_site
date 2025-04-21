@@ -1,0 +1,59 @@
+# Navigation Specification
+
+## Current Implementation
+- Fixed header with dropdown navigation
+- Tailwind CSS for styling
+- Stimulus controllers for interactivity
+
+## Components
+
+### Desktop Navigation
+- Brand logo/name links to home
+- Dropdown menus for About and Projects
+- Direct link to Contact
+- Hover states with indigo-600 color
+- Smooth transitions on all interactions
+
+### Mobile Navigation
+- Hamburger menu with animation
+- Collapsible dropdowns
+- Full-width menu items
+- Consistent styling with desktop
+
+## Dropdown Behavior
+- Click to toggle on both desktop and mobile
+- Close when clicking outside
+- Animated transitions (opacity and scale)
+- Proper ARIA attributes for accessibility
+
+## Technical Details
+
+### Stimulus Controllers
+1. `dropdown_controller.js`
+   - Handles desktop dropdown menus
+   - Manages click outside behavior
+   - Controls animation states
+
+2. `navigation_controller.js`
+   - Controls mobile menu visibility
+   - Manages mobile submenu states
+   - Handles animation timing
+
+### CSS Classes
+- Use Tailwind's transition utilities
+- Custom animations for slide and fade effects
+- Consistent spacing using Tailwind's spacing scale
+- z-index management for overlays
+
+### Accessibility Requirements
+- ARIA expanded states
+- Focus management
+- Keyboard navigation support
+- Screen reader announcements
+
+## Testing Criteria
+- Dropdowns work on all screen sizes
+- Animations complete smoothly
+- Focus states are visible
+- Touch targets are adequate size
+- Keyboard navigation works as expected 

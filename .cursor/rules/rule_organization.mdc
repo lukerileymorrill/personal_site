@@ -1,0 +1,61 @@
+# Rule Organization and Maintenance
+
+## Rule Naming and Structure
+- Rules should be named in a short, descriptive way (e.g., `project_goals.mdc`, `rule_organization.mdc`)
+- All rule files must use the `.mdc` extension
+- Rule names should be lowercase with underscores for spaces
+
+## Directory Structure
+- Global rules are stored in `.cursor/rules/`
+- Documentation is stored in `.cursor/docs/`
+- Feature specifications are stored in `.cursor/specs/`
+
+## Documentation Requirements
+- Each rule should be documented in `.cursor/docs/` with a corresponding documentation file
+- Documentation files should be named to match their associated rules (e.g., `project_goals_doc.mdc`)
+- Documentation should include:
+  - Purpose of the rule
+  - Implementation details
+  - Examples of usage
+  - Related rules and specifications
+
+## Specification Requirements
+- Each feature should have a corresponding specification in `.cursor/specs/`
+- Specification files should be named to match their associated features (e.g., `blog_spec.mdc`)
+- Specifications should include:
+  - Feature requirements
+  - Acceptance criteria
+  - Technical implementation details
+  - Related documentation and rules
+
+## Maintenance Requirements
+1. When requirements change:
+   - Update affected rules in `.cursor/rules/`
+   - Update related documentation in `.cursor/docs/`
+   - Update impacted specifications in `.cursor/specs/`
+   - Ensure all changes are reflected in linked files
+
+2. When creating new documentation or specifications:
+   - Create appropriate links to related rules
+   - Update any existing documentation that references the new content
+   - Maintain a clear path through the documentation structure
+
+## Cross-Referencing
+- Each rule should link to its documentation
+- Each documentation file should link to related specifications
+- Each specification should link back to relevant rules and documentation
+- Use relative paths for all cross-references
+
+## Example Structure
+```
+.cursor/
+├── rules/
+│   ├── project_goals.mdc
+│   └── rule_organization.mdc
+├── docs/
+│   ├── project_goals_doc.mdc
+│   └── rule_organization_doc.mdc
+└── specs/
+    ├── blog_spec.mdc
+    └── projects_spec.mdc
+``` 
